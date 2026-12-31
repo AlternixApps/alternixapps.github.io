@@ -1333,7 +1333,17 @@ button:focus-visible {
 .gallery-card p { color: var(--muted); margin: .75rem 0 1.5rem; }
 .gallery-actions, .support-apps { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
 .gallery-actions { margin-top: auto; }
-.gallery-actions > a + a { font-size: .87rem; color: var(--muted); }
+.gallery-actions > a:not(.store-link) { font-size: .87rem; color: var(--muted); }
+.gallery-actions.with-website { width: 100%; column-gap: 10px; container-type: inline-size; }
+@container (max-width: 550px) {
+  .with-website .store-link { padding-inline: 8px; gap: 7px; }
+}
+@container (max-width: 310px) {
+  .with-website .store-link { padding-inline: 6px; gap: 4px; }
+}
+@container (max-width: 288px) {
+  .with-website .store-link { flex-basis: 100%; justify-content: center; }
+}
 .support-apps { margin: 0 0 24px; }
 .support-apps a { padding: .65rem 1rem; border: 1px solid var(--line); border-radius: 1.5rem; }
 .subpage-hero h1 { font-size: clamp(2rem, 6vw, 4.25rem); overflow-wrap: anywhere; }
